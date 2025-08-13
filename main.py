@@ -7,21 +7,21 @@ import pandas
 import collections
 
 
-def age_prefix(age):
+def generate_prefix(age):
     age_lastn = age % 10
     age_prelastn = age // 10 % 10
     if age_lastn == 1:
         if age_prelastn == 1:
-            prefix = " лет"
+            prefix = "лет"
         else:
-            prefix = " год"
+            prefix = "год"
     elif age_lastn in {2, 3, 4}:
         if age_prelastn == 1:
-            prefix = " лет"
+            prefix = "лет"
         else:
-            prefix = " годa"
+            prefix = "годa"
     else:
-        prefix = " лет"
+        prefix = "лет"
     return prefix
 
 
@@ -31,7 +31,7 @@ def main():
         loader=FileSystemLoader("."),
         autoescape=select_autoescape(["html", "xml"])
     )
-    table_name = os.getenv("TABLE_FILENAME")
+    table_name = os.environ["TABLE_FILENAME"]
     excel_data_df = pandas.read_excel(
         io=table_name,
         na_values=" ",
@@ -48,8 +48,8 @@ def main():
         del wine["Категория"]
         drinks[category].append(wine)
     rendered_page = template.render(
-        company_age=str(age) + age_prefix(age),
-        categories=dict(drinks)
+        company_age='{} {}'.format(age, generate_prefix(age)),
+        categories=drinks
     )
     with open("index.html", "w", encoding="utf8") as file:
         file.write(rendered_page)
