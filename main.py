@@ -37,13 +37,13 @@ def main():
         na_values=" ",
         keep_default_na=False
     )
-    wines_unsorted = excel_data_df.to_dict("records")
+    unsorted_wines = excel_data_df.to_dict("records")
     drinks = collections.defaultdict(list)
     template = env.get_template("template.html")
-    year_foundation = 1920
+    foundation_year = 1920
     now = datetime.date.today()
-    age = now.year - year_foundation
-    for wine in wines_unsorted:
+    age = now.year - foundation_year
+    for wine in unsorted_wines:
         category = wine["Категория"]
         del wine["Категория"]
         drinks[category].append(wine)
